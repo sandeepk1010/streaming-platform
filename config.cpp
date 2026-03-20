@@ -7,6 +7,7 @@ bool Config::parse(int argc, char* argv[], AppConfig& cfg) {
     cfg.codec = "h264";
     cfg.bitrate = 4000;
     cfg.segment_seconds = 300;
+    cfg.enable_record = true;
     cfg.use_jetson_hw = false;
     cfg.enable_opencv = false;
     cfg.enable_motion = false;
@@ -16,7 +17,7 @@ bool Config::parse(int argc, char* argv[], AppConfig& cfg) {
         std::cout << "usage: rtsp_recorder "
                   << "--rtsp <url> [--out <prefix>] [--codec h264|h265] "
                   << "[--bitrate kbps] [--segment-sec n] [--jetson] "
-                  << "[--opencv] [--motion] [--verbose]\n";
+                  << "[--opencv] [--motion] [--no-record] [--verbose]\n";
     };
 
     if (argc < 3) {
@@ -46,6 +47,8 @@ bool Config::parse(int argc, char* argv[], AppConfig& cfg) {
             cfg.enable_opencv = true;
         } else if (arg == "--motion") {
             cfg.enable_motion = true;
+        } else if (arg == "--no-record") {
+            cfg.enable_record = false;
         } else if (arg == "--verbose") {
             cfg.verbose++;
         } else if (arg == "--help" || arg == "-h") {
@@ -79,6 +82,7 @@ void Config::print(const AppConfig& cfg) {
     std::cout << "  codec: " << cfg.codec << "\n";
     std::cout << "  bitrate: " << cfg.bitrate << "\n";
     std::cout << "  segment_seconds: " << cfg.segment_seconds << "\n";
+    std::cout << "  enable_record: " << (cfg.enable_record ? "yes" : "no") << "\n";
     std::cout << "  use_jetson_hw: " << (cfg.use_jetson_hw ? "yes" : "no") << "\n";
     std::cout << "  enable_opencv: " << (cfg.enable_opencv ? "yes" : "no") << "\n";
     std::cout << "  enable_motion: " << (cfg.enable_motion ? "yes" : "no") << "\n";

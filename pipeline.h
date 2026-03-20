@@ -43,6 +43,9 @@ private:
     std::atomic<bool> _running;
     std::atomic<bool> _got_error;
     std::atomic<bool> _motion_detected;
+    std::atomic<int> _frame_count;
+    std::atomic<bool> _stream_ready;
+    guint64 _stream_start_time;
 };
 
 #endif // PIPELINE_H

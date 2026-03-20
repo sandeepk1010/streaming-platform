@@ -9,6 +9,7 @@ struct AppConfig {
     std::string codec;
     int bitrate;
     int segment_seconds;
+    bool enable_record;
     bool use_jetson_hw;
     bool enable_opencv;
     bool enable_motion;
